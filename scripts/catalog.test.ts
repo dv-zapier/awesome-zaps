@@ -32,7 +32,8 @@ const frontmatter = (skill: string): Record<string, string> => {
 const LEAKS = [
   /[\w.+-]+@(?![\w.-]*\bexample(?:\.(?:com|org|net))?\b)[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\b/i,
   /hooks\.zapier\.com\/hooks\/catch\/\d/,
-  /\b1[A-Za-z0-9_-]{40,}\b/,
+  // zapier.com template pages are keyed by a 64-character hex ID, which can start with "1".
+  /(?<!zapier\.com\/templates\/details\/)\b1[A-Za-z0-9_-]{40,}\b/,
   /\bC0(?!123456789\b)[A-Z0-9]{8,}\b/,
   /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/,
 ];
